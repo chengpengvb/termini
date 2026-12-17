@@ -265,6 +265,17 @@ export class AccountServiceImpl extends BaseListenerService implements AccountSe
         await this.refreshAccount();
     }
 
+    async promptStoreReview(): Promise<void> {
+        const res = await fetch(`${API_BASE_URL}/store/review/prompt`, {
+            method: 'POST',
+            headers: BaseApiServiceImpl.buildAuthHeaders(),
+        });
+        const body = (await res.json()) as ResultModel<boolean>;
+        if (body.code !== SUCCESS_CODE) {
+            throw new BizError(body.code, body.message);
+        }
+    }
+
     selectOnboardDone(): boolean {
         const raw = window.localStorage.getItem(AccountServiceImpl.ONBOARD_DONE_KEY);
         if (raw === null) {

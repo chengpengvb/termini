@@ -17,6 +17,7 @@ extern "C" {
     fn store_bridge_unfinished(context: *mut c_void, callback: BridgeCallback);
     fn store_bridge_restore(context: *mut c_void, callback: BridgeCallback);
     fn store_bridge_listen(context: *mut c_void, callback: BridgeCallback);
+    fn store_bridge_request_review();
 }
 
 struct BridgeReply {
@@ -109,6 +110,11 @@ pub fn updates() -> UnboundedReceiver<StoreResult<StorePurchase>> {
     let context = Box::into_raw(Box::new(sender)) as *mut c_void;
     unsafe { store_bridge_listen(context, listen_callback) };
     receiver
+}
+
+pub async fn request_review() -> StoreResult<()> {
+    unsafe { store_bridge_request_review() };
+    Ok(())
 }
 
 async fn spawn_blocking<T: Send + 'static>(task: impl FnOnce() -> StoreResult<T> + Send + 'static) -> StoreResult<T> {

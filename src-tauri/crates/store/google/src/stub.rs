@@ -11,3 +11,7 @@ pub async fn purchase(_hwnd: isize, _product_id: String) -> StoreResult<StorePur
 pub async fn restore() -> StoreResult<Vec<StorePurchase>> {
     Err(StoreError::Unsupported(STORE_KIND_GOOGLE))
 }
+
+pub async fn request_review() -> StoreResult<()> {
+    Err(StoreError::Unsupported(STORE_KIND_GOOGLE))
+}

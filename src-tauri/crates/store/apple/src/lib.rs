@@ -7,10 +7,10 @@ mod txn;
 mod platform;
 
 #[cfg(any(target_os = "macos", target_os = "ios"))]
-pub use platform::{finish, list_products, purchase, restore, unfinished, updates};
+pub use platform::{finish, list_products, purchase, request_review, restore, unfinished, updates};
 
 #[cfg(not(any(target_os = "macos", target_os = "ios")))]
 mod stub;
 
 #[cfg(not(any(target_os = "macos", target_os = "ios")))]
-pub use stub::{list_products, purchase, restore};
+pub use stub::{list_products, purchase, request_review, restore};

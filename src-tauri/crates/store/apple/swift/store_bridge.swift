@@ -1,5 +1,8 @@
 import Foundation
 import StoreKit
+#if canImport(UIKit)
+import UIKit
+#endif
 
 private struct BridgeProduct: Encodable {
     let productId: String
@@ -139,5 +142,21 @@ public func storeBridgeListen(_ context: UnsafeMutableRawPointer, _ callback: @e
                 deliver(contextBits, callback, 2, error.localizedDescription)
             }
         }
+    }
+}
+
+@_cdecl("store_bridge_request_review")
+public func storeBridgeRequestReview() {
+    DispatchQueue.main.async {
+        #if os(iOS)
+        guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+        if #available(iOS 18, *) {
+            AppStore.requestReview(in: scene)
+        } else {
+            SKStoreReviewController.requestReview(in: scene)
+        }
+        #elseif os(macOS)
+        SKStoreReviewController.requestReview()
+        #endif
     }
 }

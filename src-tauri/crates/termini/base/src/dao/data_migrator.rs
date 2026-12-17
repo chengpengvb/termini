@@ -30,6 +30,8 @@ const MIGRATIONS: &[(i32, &str)] = &[
     (20, "ALTER TABLE config ADD COLUMN shell_cpu_percent smallint NOT NULL DEFAULT 0"),
     (21, "ALTER TABLE config ADD COLUMN open_here_enabled boolean NOT NULL DEFAULT 1"),
     (22, "ALTER TABLE ai_provide ADD COLUMN kind integer NOT NULL DEFAULT 0"),
+    (23, "ALTER TABLE config ADD COLUMN review_usage_dates varchar"),
+    (24, "ALTER TABLE config ADD COLUMN review_prompted_at varchar"),
 ];
 
 #[base_app(sort = 101)]

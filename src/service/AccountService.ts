@@ -1,7 +1,7 @@
-import type {BaseService} from './BaseService.ts';
-import type {UserAccount} from '@/common/model/resp/RespUserAccount.ts';
-import type {AboutInfo, AboutSiteKind} from '@/common/model/resp/RespAppVersion.ts';
-import type {CloudSyncChoice, CloudSyncConflict, CloudSyncStatus} from '@/common/model/dto/CloudSync.ts';
+import type { BaseService } from './BaseService.ts';
+import type { UserAccount } from '@/common/model/resp/RespUserAccount.ts';
+import type { AboutInfo, AboutSiteKind } from '@/common/model/resp/RespAppVersion.ts';
+import type { CloudSyncChoice, CloudSyncConflict, CloudSyncStatus } from '@/common/model/dto/CloudSync.ts';
 
 export interface AccountService extends BaseService {
     login(): Promise<void>;
@@ -18,6 +18,7 @@ export interface AccountService extends BaseService {
     saveDeckInputOnboardDone(): void;
     feedbackCooldownLeftMs(): number;
     getCloudSyncing(): number | null;
+    promptStoreReview(): Promise<void>;
     selectDeckInputOnboardDone(): boolean;
     cloudSyncStatus(): Promise<CloudSyncStatus>;
     sendResetCode(email: string): Promise<void>;

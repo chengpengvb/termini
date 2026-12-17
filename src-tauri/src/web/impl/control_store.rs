@@ -47,4 +47,9 @@ impl StoreController {
     async fn subscribe(&self, Json(body): Json<ReqStorePurchase>) -> ResultModel<()> {
         ResultModel::from_result(self.store_service.subscribe(body.product_id).await)
     }
+
+    #[summer_web::post("/review/prompt")]
+    async fn review_prompt(&self) -> ResultModel<bool> {
+        ResultModel::from_result(self.store_service.prompt_review().await)
+    }
 }

@@ -229,6 +229,11 @@ pub struct Model {
     #[serde(default)]
     pub client_device_id: Option<String>, // 本机稳定设备标识，首次登录时生成并登记到账号中心
 
+    #[serde(default)]
+    pub review_usage_dates: Option<String>, // 换行分隔的活跃日期(yyyy-mm-dd)，商店好评弹窗资格评估用
+    #[serde(default)]
+    pub review_prompted_at: Option<String>, // 上次请求商店好评弹窗的日期(yyyy-mm-dd)
+
     pub danger_words: String,
 
     #[serde(default)]

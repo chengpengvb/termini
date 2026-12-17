@@ -7,11 +7,16 @@ use summer::plugin::Service;
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
 use termini_macros::base_app;
+use chrono::{Local, NaiveDate};
 use crate::base::base_app::BaseApp;
 use crate::model::resp::resp_model::ResultCode;
+use crate::service::service_config::ConfigService;
 use crate::service::service_base_api::BaseApiService;
 use store_core::{StoreProduct, StorePurchase, StoreResult};
 use crate::service::service_account_token::AccountTokenService;
+
+const USAGE_DATE_KEEP: usize = 60;
+const REVIEW_USAGE_DAYS_MIN: usize = 4;
 
 #[base_app(sort = 1001)]
 #[derive(Clone, Service)]
@@ -21,6 +26,9 @@ pub struct StoreService {
 
     #[inject(component)]
     account_token_service: AccountTokenService,
+
+    #[inject(component)]
+    config_service: ConfigService,
 }
 
 #[async_trait]
@@ -29,19 +37,22 @@ impl BaseApp for StoreService {
         "StoreService"
     }
 
-    #[cfg(any(target_os = "macos", target_os = "ios"))]
     async fn start(&self, _ctx: &crate::base::base_app::AppContext) -> Result<()> {
-        let svc = self.clone();
-        tokio::spawn(async move {
-            svc.settle_unfinished().await;
-            let mut updates = store_apple::updates();
-            while let Some(update) = updates.recv().await {
-                match update {
-                    Ok(purchase) => svc.settle(purchase).await,
-                    Err(error) => summer::tracing::warn!("[store] 交易更新解析失败: {}", error),
+        self.record_usage_day().await;
+        #[cfg(any(target_os = "macos", target_os = "ios"))]
+        {
+            let svc = self.clone();
+            tokio::spawn(async move {
+                svc.settle_unfinished().await;
+                let mut updates = store_apple::updates();
+                while let Some(update) = updates.recv().await {
+                    match update {
+                        Ok(purchase) => svc.settle(purchase).await,
+                        Err(error) => summer::tracing::warn!("[store] 交易更新解析失败: {}", error),
+                    }
                 }
-            }
-        });
+            });
+        }
         Ok(())
     }
 }
@@ -73,6 +84,45 @@ impl StoreService {
         self.attach_store_user_key(&mut purchase).await?;
         self.bind_purchase(&purchase).await?;
         platform_finish(&purchase).await.map_err(|error| anyhow!(error.to_string()))
+    }
+
+    pub async fn prompt_review(&self) -> Result<bool> {
+        self.record_usage_day().await;
+        let today = Local::now().date_naive();
+        let dates = self.usage_dates().await;
+        if dates.len() < REVIEW_USAGE_DAYS_MIN {
+            return Ok(false);
+        }
+        if self.config_service.select_review_prompted_at().await.is_some() {
+            return Ok(false);
+        }
+        platform_request_review().await.map_err(|error| anyhow!(error.to_string()))?;
+        self.config_service.save_review_prompted_at(today.format("%Y-%m-%d").to_string()).await?;
+        summer::tracing::info!("[store] 已请求商店好评弹窗");
+        Ok(true)
+    }
+
+    async fn record_usage_day(&self) {
+        if let Err(error) = self.record_usage_day_inner().await {
+            summer::tracing::warn!("[store] 记录活跃日期失败: {}", error);
+        }
+    }
+
+    async fn record_usage_day_inner(&self) -> Result<()> {
+        let today = Local::now().date_naive();
+        let mut dates = self.usage_dates().await;
+        if dates.contains(&today) {
+            return Ok(());
+        }
+        dates.push(today);
+        dates.sort();
+        let skip = dates.len().saturating_sub(USAGE_DATE_KEEP);
+        let lines = dates.into_iter().skip(skip).map(|date| date.format("%Y-%m-%d").to_string()).collect();
+        self.config_service.save_review_usage_dates(lines).await
+    }
+
+    async fn usage_dates(&self) -> Vec<NaiveDate> {
+        self.config_service.select_review_usage_dates().await.iter().filter_map(|line| NaiveDate::parse_from_str(line, "%Y-%m-%d").ok()).collect()
     }
 
     #[cfg(any(target_os = "macos", target_os = "ios"))]
@@ -147,6 +197,21 @@ impl StoreService {
         let _ = &self.handle;
         Ok(0)
     }
+}
+
+#[cfg(target_os = "ios")]
+async fn platform_request_review() -> StoreResult<()> {
+    store_apple::request_review().await
+}
+
+#[cfg(target_os = "android")]
+async fn platform_request_review() -> StoreResult<()> {
+    store_google::request_review().await
+}
+
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
+async fn platform_request_review() -> StoreResult<()> {
+    Err(store_core::StoreError::Unsupported("review"))
 }
 
 #[cfg(target_os = "windows")]

@@ -7,10 +7,10 @@ mod txn;
 mod platform;
 
 #[cfg(target_os = "android")]
-pub use platform::{finish, list_products, purchase, restore};
+pub use platform::{finish, list_products, purchase, request_review, restore};
 
 #[cfg(not(target_os = "android"))]
 mod stub;
 
 #[cfg(not(target_os = "android"))]
-pub use stub::{list_products, purchase, restore};
+pub use stub::{list_products, purchase, request_review, restore};

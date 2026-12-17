@@ -6,6 +6,7 @@ use crate::txn::{store_purchase_from_txn, GoogleTxn};
 use store_core::{StoreError, StoreProduct, StorePurchase, StoreResult};
 
 const BRIDGE_CLASS: &str = "app.termini.store.PlayBillingBridge";
+const REVIEW_BRIDGE_CLASS: &str = "app.termini.store.PlayReviewBridge";
 
 pub async fn list_products(product_ids: Vec<String>) -> StoreResult<Vec<StoreProduct>> {
     spawn_blocking(move || serde_products(&call_bridge("listProducts", product_ids.join(","))?)).await
@@ -36,6 +37,14 @@ pub async fn finish(purchase_token: String) -> StoreResult<()> {
     .await
 }
 
+pub async fn request_review() -> StoreResult<()> {
+    spawn_blocking(|| {
+        call_bridge_class(REVIEW_BRIDGE_CLASS, "requestReview", String::new())?;
+        Ok(())
+    })
+    .await
+}
+
 async fn spawn_blocking<T: Send + 'static>(task: impl FnOnce() -> StoreResult<T> + Send + 'static) -> StoreResult<T> {
     tokio::task::spawn_blocking(task).await.map_err(|error| StoreError::Failed(error.to_string()))?
 }
@@ -58,15 +67,19 @@ fn serde_products(json: &str) -> StoreResult<Vec<StoreProduct>> {
 }
 
 fn call_bridge(method: &str, arg: String) -> StoreResult<String> {
+    call_bridge_class(BRIDGE_CLASS, method, arg)
+}
+
+fn call_bridge_class(bridge_class: &str, method: &str, arg: String) -> StoreResult<String> {
     let ctx = ndk_context::android_context();
     let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) }.map_err(|error| StoreError::NotReady(error.to_string()))?;
     let mut env = vm.attach_current_thread().map_err(|error| StoreError::NotReady(error.to_string()))?;
     let activity = unsafe { JObject::from_raw(ctx.context().cast()) };
-    let name = env.new_string(BRIDGE_CLASS).map_err(|error| jni_error(&env, error))?;
+    let name = env.new_string(bridge_class).map_err(|error| jni_error(&env, error))?;
     let class = env
         .call_method(&activity, "getAppClass", "(Ljava/lang/String;)Ljava/lang/Class;", &[JValue::Object(&name)])
         .and_then(|value| value.l())
-        .map_err(|error| StoreError::NotReady(format!("getAppClass {} failed: {}", BRIDGE_CLASS, jni_message(&env, error))))?;
+        .map_err(|error| StoreError::NotReady(format!("getAppClass {} failed: {}", bridge_class, jni_message(&env, error))))?;
     let class = JClass::from(class);
     let arg_value = env.new_string(&arg).map_err(|error| jni_error(&env, error))?;
     let result = env

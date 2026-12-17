@@ -216,6 +216,26 @@ impl ConfigService {
         Ok(id)
     }
 
+    pub async fn save_review_usage_dates(&self, dates: Vec<String>) -> Result<()> {
+        self.mutate(|config| config.review_usage_dates = if dates.is_empty() { None } else { Some(dates.join("\n")) }).await
+    }
+
+    pub async fn select_review_usage_dates(&self) -> Vec<String> {
+        let Some(config) = self.select_config().await else {
+            return Vec::new();
+        };
+        config.review_usage_dates.unwrap_or_default().lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
+    }
+
+    pub async fn select_review_prompted_at(&self) -> Option<String> {
+        let config = self.select_config().await?;
+        config.review_prompted_at.filter(|item| !item.trim().is_empty())
+    }
+
+    pub async fn save_review_prompted_at(&self, date: String) -> Result<()> {
+        self.mutate(|config| config.review_prompted_at = Some(date)).await
+    }
+
     pub async fn save_system(&self, system_language: i16, local_shell_id: Option<String>, shell_cpu_percent: i16) -> Result<()> {
         self.mutate(|config| {
             config.system_language = SystemLanguage::from_i16(system_language) as i16;
