@@ -16,7 +16,7 @@
 
 ## 直接安装
 
-不想自己编译，可以直接从商店安装。商店版是一次性买断，算是对项目的支持；从源码编译永远免费。
+不想自己编译，可以直接从商店免费安装；从源码编译也永远免费。
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9MXF9TJRQQD6"><img src="https://img.shields.io/badge/Microsoft_Store-Windows-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft Store"></a>

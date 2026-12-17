@@ -16,7 +16,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Get Termini
 
-Don't feel like compiling? Grab a ready-made build. Store editions are a one-time purchase that keeps the project going; building from source is always free.
+Don't feel like compiling? Grab a ready-made build — every store edition is a free download, and building from source is always free too.
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9MXF9TJRQQD6"><img src="https://img.shields.io/badge/Microsoft_Store-Windows-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Microsoft Store"></a>
