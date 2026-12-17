@@ -34,7 +34,7 @@ export interface RdpKey {
   labelKey?: string;
 }
 
-export const RDP_MODIFIERS: number[] = [RDP_MODIFIER_CTRL, RDP_MODIFIER_ALT, RDP_MODIFIER_SHIFT];
+export const RDP_MODIFIERS: number[] = [RDP_MODIFIER_CTRL, RDP_MODIFIER_ALT, RDP_MODIFIER_SHIFT, RDP_MODIFIER_META];
 
 export const MODIFIER_CODE: Record<number, string> = {
   [RDP_MODIFIER_CTRL]: 'ControlLeft',
@@ -71,7 +71,7 @@ export const RDP_BAR_KEYS: RdpKey[] = [
   { code: 'Tab', label: 'Tab' },
   { code: 'Delete', label: 'Del' },
   { code: 'Enter', label: '\u23ce', sym: true },
-  { code: 'MetaLeft', label: '\u229e', sym: true },
+  { kind: RDP_KEY_KIND_MOD, mod: RDP_MODIFIER_META, label: 'Win' },
   { kind: RDP_KEY_KIND_MACRO, macro: RDP_MACRO_COPY, label: '', labelKey: 'common.copy' },
   { kind: RDP_KEY_KIND_MACRO, macro: RDP_MACRO_PASTE, label: '', labelKey: 'common.paste' },
   { kind: RDP_KEY_KIND_MACRO, macro: RDP_MACRO_CUT, label: '', labelKey: 'protocol.rdp.cut' },

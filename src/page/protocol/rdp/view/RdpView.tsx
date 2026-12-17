@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import { usePaneContext } from '@/common/components/tab';
-import {focusRdpCanvas} from '@/page/common/util/rdpUtil.ts';
+import { focusRdpCanvas } from '@/page/common/util/rdpUtil.ts';
 import { RdpHandle } from '@/page/common/dto/rdp/RdpHandle.ts';
 import { useRdpFrame } from '@/page/common/hooks/useRdpFrame.ts';
 import { useRdpInput } from '@/page/common/hooks/useRdpInput.ts';
@@ -14,11 +14,11 @@ import { RdpKeyboard } from '@/page/protocol/rdp/view/RdpKeyboard.tsx';
 import { usePlatformMobile } from '@/common/context/usePlatformMobile';
 import { useTabManagerService } from '@/common/context/useAppHooks.tsx';
 import { RdpGestureHelp } from '@/page/protocol/rdp/view/RdpGestureHelp.tsx';
-import {useRdpSoftKeyboard} from '@/page/common/hooks/useRdpSoftKeyboard.ts';
+import { useRdpSoftKeyboard } from '@/page/common/hooks/useRdpSoftKeyboard.ts';
 import { closeTerminal, requestSoftInput } from '@/page/common/util/terminal.ts';
 import { RdpConnectionBar } from '@/page/protocol/rdp/view/RdpConnectionBar.tsx';
 import { useDocumentClass, useSoftKeyboardOpen } from '@/page/common/hooks/useSoftKeyboardOpen.ts';
-import {readRdpMobilePreferences, saveRdpMobilePreferences, type RdpMobileQuality} from '@/page/common/util/rdpMobilePreferences.ts';
+import { readRdpMobilePreferences, saveRdpMobilePreferences, type RdpMobileQuality } from '@/page/common/util/rdpMobilePreferences.ts';
 import { Ref, useEffect, useImperativeHandle, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 
 export interface RdpViewProps {
@@ -43,15 +43,18 @@ export function RdpView(props: RdpViewProps) {
   const tabManagerService = useTabManagerService();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imeRef = useRef<HTMLTextAreaElement>(null);
-  const hardKeyboard = useDocumentClass('tm-hard-keyboard');
   const hardMouse = useDocumentClass('tm-hard-mouse');
+  const hardKeyboard = useDocumentClass('tm-hard-keyboard');
+  const desktopPointer = !mobileViewport || hardMouse;
   const [fpsOpen, setFpsOpen] = useState<boolean>(false);
   const [revealTick, setRevealTick] = useState<number>(0);
   const [networkBars, setNetworkBars] = useState<number>(0);
+  const [stickyActive, setStickyActive] = useState<boolean>(false);
+  const [keyboardPinned, setKeyboardPinned] = useState<boolean>(false);
+  const [gestureHelpOpen, setGestureHelpOpen] = useState<boolean>(false);
   const [touchMode, setTouchMode] = useState(() => readRdpMobilePreferences(props.deviceId).touchMode);
   const [quality, setQuality] = useState<RdpMobileQuality>(() => readRdpMobilePreferences(props.deviceId).quality);
-  const desktopPointer = !mobileViewport || hardMouse;
-  const [gestureHelpOpen, setGestureHelpOpen] = useState<boolean>(false);
+
   const focusCallbackRef = useRef<((focus: RdpFocus | null) => void) | null>(null);
   const { ref, title, connected, chromeHidden, onExitFullscreen, closePane } = props;
   const touchSurface = mobileViewport && !desktopPointer;
@@ -69,7 +72,7 @@ export function RdpView(props: RdpViewProps) {
   const touch = useRdpTouch(canvasRef, input.sendEvents, pointerRef, touchSurface, touchMode, focus => focusCallbackRef.current?.(focus));
   useEffect(() => {
     if (mobileViewport) {
-      saveRdpMobilePreferences(props.deviceId, {touchMode, quality});
+      saveRdpMobilePreferences(props.deviceId, { touchMode, quality });
     }
   }, [mobileViewport, props.deviceId, touchMode, quality]);
 
@@ -110,12 +113,25 @@ export function RdpView(props: RdpViewProps) {
   };
 
   const handleOpenKeyboard = (): void => {
-    keyboard.open();
+    if (hardKeyboard) {
+      setKeyboardPinned(pin => !pin);
+    } else {
+      keyboard.open();
+    }
     setRevealTick(tick => tick + 1);
   };
 
   const handleHideKeyboard = (): void => {
+    setKeyboardPinned(false);
     keyboard.hide();
+  };
+
+  const handleToggleKeyboardPin = (): void => {
+    setKeyboardPinned(pin => !pin);
+  };
+
+  const handleStickyChange = (active: boolean): void => {
+    setStickyActive(active);
   };
 
   const handleImeKeyDown = (event: ReactKeyboardEvent<HTMLTextAreaElement>): void => {
@@ -123,7 +139,7 @@ export function RdpView(props: RdpViewProps) {
     if (event.nativeEvent.isComposing || event.key === 'Process') {
       return;
     }
-    if (event.ctrlKey || event.metaKey || event.altKey || event.key === 'Backspace' || event.key === 'Enter' || event.key === 'Tab' || event.key === 'Escape' || event.key.startsWith('Arrow') || event.key.startsWith('F')) {
+    if (event.ctrlKey || event.metaKey || event.altKey || (event.key.length > 1 && event.key !== 'Dead' && event.key !== 'Unidentified')) {
       event.preventDefault();
       input.sendKey(event.nativeEvent);
     }
@@ -176,7 +192,7 @@ export function RdpView(props: RdpViewProps) {
       onWindowResize: layout.onWindowResize,
       onVisibilityChange: layout.onVisibilityChange,
     };
-    const objectRef = ref as {current: RdpHandle | null} | null | undefined;
+    const objectRef = ref as { current: RdpHandle | null } | null | undefined;
     if (objectRef !== null && objectRef !== undefined && objectRef.current !== null && objectRef.current !== undefined) {
       Object.assign(objectRef.current, handle);
       return objectRef.current;
@@ -209,6 +225,13 @@ export function RdpView(props: RdpViewProps) {
   }, [connected, hardKeyboard]);
 
   useEffect(() => {
+    if (!chromeHidden) {
+      setKeyboardPinned(false);
+      setStickyActive(false);
+    }
+  }, [chromeHidden]);
+
+  useEffect(() => {
     const unsubscribe = tabManagerService.addCloseGuardListener((dragMode: number, data: any) => {
       closeTerminal(paneId, dragMode, data, closePane);
       return true;
@@ -224,7 +247,7 @@ export function RdpView(props: RdpViewProps) {
       {fpsOpen ? <Box className="tm-rdp-fps">{fps} fps</Box> : null}
       {touchSurface ? <RdpPointer ref={pointerRef} kind={cursor.kind} image={cursor.image} visible={touch.cursorReady && connected} /> : null}
       {touchSurface && connected && !touchMode ? <RdpJoystick onMove={touch.moveCursor} /> : null}
-      {mobileViewport && chromeHidden && keyboard.requested ? <RdpKeyboard send={input.sendEvents} onHide={handleHideKeyboard} onFit={touch.fit} /> : null}
+      {mobileViewport && chromeHidden && (keyboard.requested || keyboardPinned || stickyActive) ? <RdpKeyboard send={input.sendEvents} onHide={handleHideKeyboard} onFit={touch.fit} pinned={keyboardPinned} onTogglePin={handleToggleKeyboardPin} onStickyChange={handleStickyChange} /> : null}
       {mobileViewport && chromeHidden && gestureHelpOpen ? <RdpGestureHelp touchMode={touchMode} onTouchModeChange={setTouchMode} quality={quality} onQualityChange={setQuality} onFit={touch.fit} onActualSize={touch.actualSize} onScroll={touch.scroll} onClose={() => setGestureHelpOpen(false)} /> : null}
       {chromeHidden ? (
         <RdpConnectionBar

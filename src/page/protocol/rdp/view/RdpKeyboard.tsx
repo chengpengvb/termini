@@ -1,8 +1,8 @@
 import { Box, ButtonBase } from '@mui/material';
 import { useI18n } from '@/common/i18n/useI18n.ts';
-import { FitScreen, KeyboardHide } from '@mui/icons-material';
 import { type RdpInput } from '@/common/model/req/event/WsRdp.ts';
 import { resolveScancodeInput } from '@/page/common/util/rdpUtil.ts';
+import { FitScreen, KeyboardHide, PushPinOutlined } from '@mui/icons-material';
 import { useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { MACRO_KEYS, MODIFIER_CODE, RDP_BAR_KEYS, RDP_FN_KEYS, RDP_KEY_KIND_FN, RDP_KEY_KIND_MACRO, RDP_KEY_KIND_MOD, RDP_MODIFIERS, type RdpKey } from './rdpKeyboardLayout.ts';
 
@@ -12,9 +12,12 @@ const STICKY_LOCKED = 2;
 const LONG_PRESS_MS = 400;
 
 export interface RdpKeyboardProps {
-  send: (events: RdpInput[]) => void;
-  onHide: () => void;
+  pinned: boolean;
   onFit: () => void;
+  onHide: () => void;
+  onTogglePin: () => void;
+  send: (events: RdpInput[]) => void;
+  onStickyChange: (active: boolean) => void;
 }
 
 function initialSticky(): Record<number, number> {
@@ -37,7 +40,7 @@ export function RdpKeyboard(props: RdpKeyboardProps) {
   const [fnOpen, setFnOpen] = useState<boolean>(false);
   const stickyRef = useRef<Record<number, number>>(initialSticky());
   const [sticky, setSticky] = useState<Record<number, number>>(initialSticky());
-  const { send, onHide, onFit } = props;
+  const { send, onHide, onFit, pinned, onTogglePin, onStickyChange } = props;
 
   useLayoutEffect(() => {
     const keyboard = rootRef.current;
@@ -76,6 +79,12 @@ export function RdpKeyboard(props: RdpKeyboardProps) {
   const writeSticky = (next: Record<number, number>): void => {
     stickyRef.current = next;
     setSticky(next);
+    onStickyChange(RDP_MODIFIERS.some(mod => next[mod] !== STICKY_OFF));
+  };
+
+  const handleHide = (): void => {
+    writeSticky(initialSticky());
+    onHide();
   };
 
   const clearOnce = (): void => {
@@ -204,10 +213,13 @@ export function RdpKeyboard(props: RdpKeyboardProps) {
   return (
     <Box ref={rootRef} className="tm-rdp-keyboard" data-tm-gesture-ignore="true" data-tm-ime="true">
       <Box className="tm-rdp-keyboard-scroll">{keys.map((key, index) => renderKey(key, index))}</Box>
+      <ButtonBase disableRipple className={pinned ? 'tm-rdp-key is-active' : 'tm-rdp-key'} aria-label={pinned ? t('protocol.rdp.unpin') : t('protocol.rdp.pin')} title={pinned ? t('protocol.rdp.unpin') : t('protocol.rdp.pin')} onPointerDown={keepImeFocus} onClick={onTogglePin}>
+        <PushPinOutlined fontSize="inherit" />
+      </ButtonBase>
       <ButtonBase disableRipple className="tm-rdp-key tm-rdp-key--fit" aria-label={t('protocol.rdp.fitView')} title={t('protocol.rdp.fitView')} onPointerDown={keepImeFocus} onClick={onFit}>
         <FitScreen fontSize="inherit" />
       </ButtonBase>
-      <ButtonBase disableRipple className="tm-rdp-key tm-rdp-key--hide" aria-label={t('protocol.rdp.hideKeyboard')} onPointerDown={keepImeFocus} onClick={onHide}>
+      <ButtonBase disableRipple className="tm-rdp-key tm-rdp-key--hide" aria-label={t('protocol.rdp.hideKeyboard')} onPointerDown={keepImeFocus} onClick={handleHide}>
         <KeyboardHide fontSize="inherit" />
       </ButtonBase>
     </Box>
