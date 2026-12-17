@@ -531,6 +531,7 @@
 
 .MuiButtonBase-root.tm-tab-item.tm-is-active {
   color: var(--tm-text-primary);
+  font-weight: 600;
   background: transparent !important;
   background-color: transparent !important;
   box-shadow: none !important;
@@ -548,7 +549,7 @@
   background-color: var(--tm-tab-glass-selected-strong);
   -webkit-backdrop-filter: var(--tm-glass-blur);
   backdrop-filter: var(--tm-glass-blur);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tm-text-primary) 16%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tm-text-primary) 16%, transparent), 0 0 0 1px var(--tm-border-divider), 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 /* drag preview 落点高亮：halo（outline + shadow）+ 微缩放 + 文字弱化 */

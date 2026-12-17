@@ -637,6 +637,19 @@ button:focus-visible {
     transition: background-color 140ms ease, color 140ms ease;
 }
 
+.MuiButtonBase-root.tm-nav-item .tm-nav-item-icon {
+    color: var(--tm-text-tertiary);
+}
+
+.MuiButtonBase-root.tm-nav-item:hover .tm-nav-item-icon,
+.MuiButtonBase-root.tm-nav-item.is-selected .tm-nav-item-icon {
+    color: var(--tm-icon-accent);
+}
+
+.MuiButtonBase-root.tm-nav-item.is-selected .tm-nav-item-label {
+    font-weight: 600 !important;
+}
+
 .MuiButtonBase-root.tm-nav-item.is-selected:hover,
 .MuiButtonBase-root.tm-nav-item.is-selected:focus-visible,
 .MuiButtonBase-root.tm-action-btn:hover,
@@ -1770,7 +1783,7 @@ html.tm-platform-mobile {
   --tm-action-btn-height: 44px;
   --tm-bg-app: #161c1b;
   --tm-bg-group: #161c1b;
-  --tm-mobile-card-tint: #4ecdc4;
+  --tm-mobile-card-tint: #d97757;
   --tm-glass-bg: #1b2322;
   --tm-mobile-card-bg: #1b2322;
   --tm-mobile-card-border: color-mix(in srgb, var(--tm-mobile-card-tint) 26%, transparent);

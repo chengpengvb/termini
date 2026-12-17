@@ -2962,7 +2962,7 @@ html:not(.tm-platform-mobile) .tm-agent-left-section-nav .MuiButtonBase-root.tm-
   max-width: 100%;
   overflow-wrap: anywhere;
   font-size: 1em;
-  line-height: 1.5;
+  line-height: 1.65;
   letter-spacing: var(--tm-letter-spacing-ui);
   font-family: var(--tm-font-md);
   color: var(--tm-agent-md-fg);

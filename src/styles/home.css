@@ -547,21 +547,26 @@ html.tm-platform-mobile {
   border-radius: var(--tm-radius-row) !important;
   position: relative !important;
   overflow: hidden !important;
-  background: var(--tm-bg-app) !important;
-  background-color: var(--tm-bg-app) !important;
+  background: var(--tm-bg-group) !important;
+  background-color: var(--tm-bg-group) !important;
   background-image: none !important;
   -webkit-backdrop-filter: var(--tm-glass-blur);
   backdrop-filter: var(--tm-glass-blur);
-  border: 1px solid transparent !important;
-  box-shadow: var(--tm-glass-inset) !important;
+  border: 1px solid var(--tm-border-divider) !important;
+  box-shadow: var(--tm-shadow-elevated) !important;
   transition:
     background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease,
     box-shadow 140ms ease !important;
 }
 
 .MuiButtonBase-root.tm-device-item:hover {
-  background: var(--tm-glass-bg-hover) !important;
-  background-color: var(--tm-glass-bg-hover) !important;
+  background: var(--tm-bg-group) !important;
+  background-color: var(--tm-bg-group) !important;
+  border-color: var(--tm-border-subtle) !important;
+  box-shadow: var(--tm-shadow-float) !important;
+  transform: translateY(-1px);
 }
 
 .MuiButtonBase-root.tm-device-item.is-selected {
@@ -631,11 +636,13 @@ html.tm-platform-mobile {
 
 .MuiTypography-root.tm-device-item-name {
   color: var(--tm-device-item-name-fg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .MuiTypography-root.tm-device-item-ip {
   font-size: 0.75rem;
-  color: var(--tm-text-secondary);
+  color: var(--tm-text-tertiary);
 }
 
 .tm-device-item-protocols {
