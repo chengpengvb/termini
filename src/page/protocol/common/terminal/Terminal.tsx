@@ -441,7 +441,7 @@ export function Terminal(props: TerminalProps) {
                 pasteClipboardToTerminal(() => systemUtilService.readClipboardText(), paste);
             },
             terminal => {
-                copyTerminalSelection(terminal, text => systemUtilService.writeClipboardText(text));
+                copyTerminalSelection(terminal, text => systemUtilService.writeClipboardText(text), () => terminal.clearSelection());
             },
             setPasteMenuPoint,
             (size, finished) => {

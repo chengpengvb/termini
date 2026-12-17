@@ -21,7 +21,7 @@ export function TerminalShortcuts(props: TerminalShortcutsProps) {
         const isMac = isMacPlatform();
 
         const copySelection = (): boolean => {
-            return copyTerminalSelection(terminal, text => systemUtilService.writeClipboardText(text));
+            return copyTerminalSelection(terminal, text => systemUtilService.writeClipboardText(text), () => terminal.clearSelection());
         };
 
         const pasteClipboard = (): void => {
@@ -49,9 +49,6 @@ export function TerminalShortcuts(props: TerminalShortcutsProps) {
                 return false;
             }
             if (key === 'v') {
-                if (!event.shiftKey) {
-                    return true;
-                }
                 event.preventDefault();
                 event.stopPropagation();
                 pasteClipboard();
