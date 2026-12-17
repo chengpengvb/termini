@@ -1354,6 +1354,7 @@ export const IT_IT: Catalog = {
             title: "Informazioni",
             version: "Versione",
             website: "Sito web",
+            openSource: "Link open source",
             portal: "Centro account",
             privacy: "Informativa sulla privacy",
             terms: "Termini del servizio",

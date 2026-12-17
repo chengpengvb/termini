@@ -1354,6 +1354,7 @@ export const ZH_TW: Catalog = {
             title: "關於",
             version: "版本",
             website: "官方網站",
+            openSource: "開源地址",
             portal: "賬號中心",
             privacy: "隱私政策",
             terms: "服務條款",

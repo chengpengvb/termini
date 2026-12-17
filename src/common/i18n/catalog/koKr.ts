@@ -1354,6 +1354,7 @@ export const KO_KR: Catalog = {
             title: "정보",
             version: "버전",
             website: "웹사이트",
+            openSource: "오픈 소스 링크",
             portal: "계정 센터",
             privacy: "개인정보 처리방침",
             terms: "서비스 약관",

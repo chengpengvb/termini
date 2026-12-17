@@ -1354,6 +1354,7 @@ export const HI_IN: Catalog = {
             title: "परिचय",
             version: "संस्करण",
             website: "वेबसाइट",
+            openSource: "ओपन सोर्स लिंक",
             portal: "खाता केंद्र",
             privacy: "गोपनीयता नीति",
             terms: "सेवा की शर्तें",

@@ -24,6 +24,10 @@ export function About() {
     void accountService.openSite(kind);
   }
 
+  function handleOpenGithub(): void {
+    void systemUtilService.openUrl('https://github.com/chengpengvb/termini');
+  }
+
   function handleOpenPortal(): void {
     void accountService.openPortal();
   }
@@ -89,6 +93,10 @@ export function About() {
       <Box className="tm-about-links">
         <ButtonBase disableRipple className="tm-about-link" disabled={!siteReady} onClick={() => handleOpenSite('website')}>
           <Typography className="tm-about-link-label">{t('set.about.website')}</Typography>
+          <ChevronRight className="tm-about-link-chevron" />
+        </ButtonBase>
+        <ButtonBase disableRipple className="tm-about-link" onClick={handleOpenGithub}>
+          <Typography className="tm-about-link-label">{t('set.about.openSource')}</Typography>
           <ChevronRight className="tm-about-link-chevron" />
         </ButtonBase>
         <ButtonBase disableRipple className="tm-about-link" onClick={handleOpenPortal}>

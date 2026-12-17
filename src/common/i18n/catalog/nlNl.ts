@@ -1354,6 +1354,7 @@ export const NL_NL: Catalog = {
             title: "Over",
             version: "Versie",
             website: "Website",
+            openSource: "Open source-link",
             portal: "Accountcentrum",
             privacy: "Privacybeleid",
             terms: "Servicevoorwaarden",

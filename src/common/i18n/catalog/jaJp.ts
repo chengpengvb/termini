@@ -1354,6 +1354,7 @@ export const JA_JP: Catalog = {
             title: "情報",
             version: "バージョン",
             website: "ウェブサイト",
+            openSource: "オープンソースリンク",
             portal: "アカウントセンター",
             privacy: "プライバシーポリシー",
             terms: "利用規約",
