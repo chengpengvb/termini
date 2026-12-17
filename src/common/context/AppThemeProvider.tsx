@@ -26,7 +26,7 @@ export function AppThemeProvider(props: {children: ReactNode; appearance?: 'defa
     },
   },
   typography: {
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    fontFamily: 'var(--tm-font-ui)',
   },
   shape: {
     borderRadius: 8,
