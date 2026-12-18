@@ -9,7 +9,7 @@
   <Identity
     Name="chengpeng.Termini"
     Publisher="CN=4CE3C282-91C8-489E-B78E-869CBED1B4AD"
-    Version="0.1.23.0"
+    Version="0.1.24.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
