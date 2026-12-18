@@ -9,11 +9,12 @@ import { isDiscoverRunning } from '@/common/model/JobDiscover.ts';
 import { useBackDismiss } from '@/page/common/hooks/useBackDismiss.ts';
 import { usePlatformMobile } from '@/common/context/usePlatformMobile';
 import { useOpenTransition } from '@/page/common/hooks/useOpenTransition.ts';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { JobDevice, JobDevice2Indicator } from '@/common/model/JobDevice.ts';
+import { JobDrawerPortal, useJobDrawerLayout } from '../common/JobDrawerPortal.tsx';
 import { JOB_MONITOR_VIEW, type JobMonitorView } from '@/page/common/model/JobModel';
 import { AgentSplitDivider, SPLIT_SIDE } from '@/page/agent/common/AgentSplitDivider.tsx';
 import { createDraftLink, filterJobDevice, isDraftLink } from '@/page/common/util/jobUtil.ts';
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { measureVirtualRow, observeAttachedElementRect } from '@/page/common/util/virtualizerRect.ts';
 import { useAccountService, useJobDeviceService, useJobDiscoverService } from '@/common/context/useAppHooks.tsx';
 
@@ -26,6 +27,7 @@ export interface MonitorFocus {
 }
 
 interface MonitorPageProps {
+  active: boolean;
   listEpoch?: number;
   focus?: MonitorFocus | null;
   onDiscoverStarted?: (discover: JobDiscover) => void;
@@ -37,14 +39,14 @@ export function MonitorPage(props: MonitorPageProps) {
   const accountService = useAccountService();
   const rootRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
   const jobDeviceService = useJobDeviceService();
   const [searchText, setSearchText] = useState('');
   const jobDiscoverService = useJobDiscoverService();
   const [drawerWidth, setDrawerWidth] = useState(340);
+  const { container: drawerContainer, drawerRef, handleDrawerRef } = useJobDrawerLayout(rootRef, drawerWidth, mobileViewport);
   const [jobDevices, setJobDevices] = useState<JobDevice[]>([]);
   const [discovers, setDiscovers] = useState<JobDiscover[]>([]);
-  const { listEpoch = 0, focus = null, onDiscoverStarted } = props;
+  const { active, listEpoch = 0, focus = null, onDiscoverStarted } = props;
   const [selectedLink, setSelectedLink] = useState<JobDevice2Indicator | null>(null);
   const [selectedJobDevice, setSelectedJobDevice] = useState<JobDevice | null>(null);
   const [view, setView] = useState<JobMonitorView>(() => jobDeviceService.getMonitorView());
@@ -213,17 +215,6 @@ export function MonitorPage(props: MonitorPageProps) {
     setSelectedLink(link);
   }, [focus, jobDevices]);
 
-  useLayoutEffect(() => {
-    if (!drawerRef.current) {
-      return;
-    }
-    if (mobileViewport) {
-      drawerRef.current.style.width = '100%';
-      return;
-    }
-    drawerRef.current.style.width = `${drawerWidth}px`;
-  }, [drawerWidth, mobileViewport]);
-
   return (
     <Box ref={rootRef} className="tm-job-monitor-root">
       <Box className="tm-job-page">
@@ -251,10 +242,12 @@ export function MonitorPage(props: MonitorPageProps) {
           </Box>
         </Box>
       </Box>
-      <Box ref={drawerRef} className={drawerActive ? 'tm-job-drawer-float is-open' : 'tm-job-drawer-float'}>
-        {drawerActive && !mobileViewport ? <AgentSplitDivider containerRef={rootRef} widthTargetRef={drawerRef} side={SPLIT_SIDE.RIGHT} minSize={280} minMain={440} onWidthChange={setDrawerWidth} /> : null}
-        <DetailPanel open={drawerMounted} jobDevice={panelDevice} link={panelLink} onClose={handleCloseDetail} onSaved={handleSaved} onDeleted={handleDeleted} />
-      </Box>
+      <JobDrawerPortal active={active} container={drawerContainer}>
+        <Box ref={handleDrawerRef} className={drawerActive ? 'tm-job-drawer-float is-open' : 'tm-job-drawer-float'}>
+          {drawerActive && !mobileViewport ? <AgentSplitDivider containerRef={rootRef} widthTargetRef={drawerRef} side={SPLIT_SIDE.RIGHT} minSize={280} minMain={440} onWidthChange={setDrawerWidth} /> : null}
+          <DetailPanel open={drawerMounted} jobDevice={panelDevice} link={panelLink} onClose={handleCloseDetail} onSaved={handleSaved} onDeleted={handleDeleted} />
+        </Box>
+      </JobDrawerPortal>
     </Box>
   );
 }

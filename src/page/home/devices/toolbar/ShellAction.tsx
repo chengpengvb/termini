@@ -113,7 +113,7 @@ export function ShellAction() {
             <Typography className="tm-home-local-card-hint tm-ellipsis">{t('home.devices.localTerminalHint')}</Typography>
           </Box>
         </ButtonBase>
-        <ButtonBase disableRipple onClick={multiple ? handleToggle : handleLaunch} className="tm-home-local-card-open tm-btn-tinted is-success" aria-label={multiple ? t('home.devices.shellMore') : t('home.devices.open')}>
+        <ButtonBase disableRipple onClick={multiple ? handleToggle : handleLaunch} className="tm-home-local-card-open tm-btn-tinted is-accent" aria-label={multiple ? t('home.devices.shellMore') : t('home.devices.open')}>
           <Box component="span" className="tm-home-local-card-open-label">
             {t('home.devices.open')}
           </Box>

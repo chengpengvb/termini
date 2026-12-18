@@ -184,7 +184,7 @@ export function SshSection(props: { config?: ConfigSsh | null; onChange: (config
                 <EditField label={t('home.devices.ssh.agentKey')} value={resolveOptionalText(config.agent_key_id)} onChange={handleAgentKeyIdChange} placeholder={t('home.devices.ssh.agentKeyPlaceholder')}/>
                 <EditField label={t('home.devices.ssh.idleClose')} value={resolveDisplayNumber(config.shell_idle_timeout_seconds)} onChange={handleShellIdleTimeoutSecondsChange} placeholder={t('home.devices.ssh.idleClosePlaceholder')} />
                 <SelectField label={t('home.devices.ssh.authMethod')} value={resolvePreferredAuthMethodValue()} onChange={handlePreferredAuthMethodChange} placeholder={t('home.devices.ssh.authAuto')} options={authMethodOptions} />
-                <TextareaField label={t('home.devices.ssh.interactiveAnswers')} value={resolveKeyboardInteractiveAnswersValue()} onChange={handleKeyboardInteractiveAnswersChange} placeholder={t('home.devices.ssh.interactivePlaceholder')} minRows={2} maxRows={6}/>
+                <TextareaField label={t('home.devices.ssh.interactiveAnswers')} value={resolveKeyboardInteractiveAnswersValue()} onChange={handleKeyboardInteractiveAnswersChange} placeholder={t('home.devices.ssh.interactivePlaceholder')} monospace minRows={2} maxRows={6}/>
                 {base && <ConnFields connection={base} onChange={updateBase}/>}
             </FoldSection>
         </Box>

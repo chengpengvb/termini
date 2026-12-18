@@ -66,7 +66,7 @@
   height: auto;
   z-index: 20;
   display: flex;
-  position: fixed;
+  position: absolute;
   pointer-events: none;
   box-sizing: border-box;
   transform: translateX(100%);
@@ -174,13 +174,20 @@
   gap: 0;
   padding: 0;
   border-radius: var(--tm-radius-row);
-  border: 1px solid var(--tm-border-subtle);
-  background: transparent;
-  background-color: transparent;
-  box-shadow: none;
+  border: 1px solid var(--tm-border-divider);
+  background: var(--tm-bg-group);
+  box-shadow: var(--tm-shadow-elevated);
+  -webkit-backdrop-filter: var(--tm-glass-blur);
+  backdrop-filter: var(--tm-glass-blur);
   min-width: 0;
   overflow: hidden;
   box-sizing: border-box;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.tm-job-device-card:hover {
+  border-color: var(--tm-border-subtle);
+  box-shadow: var(--tm-shadow-float);
 }
 
 .tm-job-device-card.is-disabled {
@@ -231,7 +238,7 @@
 }
 
 .tm-job-device-card .tm-job-metric-list {
-  padding: 0 12px 12px;
+  padding: 0 10px 10px;
 }
 
 .tm-job-device-chevron {
@@ -244,9 +251,10 @@
 
 .tm-job-device-name {
   flex: 1;
+  font-family: var(--tm-font-serif) !important;
   font-size: 0.9375rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.3px;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
   color: var(--tm-text-primary) !important;
   min-width: 0;
   overflow: hidden;
@@ -307,12 +315,12 @@
 }
 
 .tm-job-device-card .MuiButtonBase-root.tm-device-item.tm-job-metric-row {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: var(--tm-bg-app) !important;
+  background-color: var(--tm-bg-app) !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border: 1px solid var(--tm-border-subtle) !important;
+  border: 1px solid var(--tm-border-divider) !important;
 }
 
 .tm-job-device-card .MuiButtonBase-root.tm-device-item.tm-job-metric-row:hover,
@@ -2002,6 +2010,14 @@ html.tm-platform-mobile {
     border-radius: 12px;
   }
 
+  .tm-job-device-name,
+  .tm-discover-item-name,
+  .tm-job-drawer-title {
+    font-family: var(--tm-font-serif) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
+  }
+
   .tm-job-device-head-actions {
     opacity: 1;
     pointer-events: auto;
@@ -2161,14 +2177,16 @@ html.tm-platform-mobile {
 }
 
 .tm-job-overview {
+  --tm-status-success: var(--tm-code-sage);
+  --tm-status-danger: var(--tm-icon-accent);
   flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   overflow: hidden;
-  padding: 2px 0 0;
+  padding: 4px 0 0;
   box-sizing: border-box;
 }
 
@@ -2218,7 +2236,7 @@ html.tm-platform-mobile {
 .tm-job-overview-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -2226,24 +2244,49 @@ html.tm-platform-mobile {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px;
-  border-radius: var(--tm-radius-row);
-  border: 1px solid var(--tm-border-subtle);
-  background: transparent;
-  background-color: transparent;
-  box-shadow: none;
+  gap: 4px;
+  padding: 13px 15px 12px;
+  border-radius: 17px;
+  border: 1px solid var(--tm-border-divider);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tm-bg-group) 97%, var(--tm-overlay-ink) 3%), var(--tm-bg-group));
+  box-shadow: var(--tm-shadow-elevated);
   box-sizing: border-box;
   overflow: hidden;
 }
 
+.tm-job-overview-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15px;
+  width: 30px;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tm-text-tertiary) 30%, transparent);
+}
+
+.tm-job-overview-stat.is-ok::before {
+  background: color-mix(in srgb, var(--tm-status-success) 48%, transparent);
+}
+
+.tm-job-overview-stat.is-firing::before,
+.tm-job-overview-stat.is-error::before {
+  background: color-mix(in srgb, var(--tm-status-danger) 52%, transparent);
+}
+
+.tm-job-overview-stat.is-pending::before,
+.tm-job-overview-stat.is-paused::before {
+  background: color-mix(in srgb, var(--tm-icon-accent) 42%, transparent);
+}
+
 .MuiTypography-root.tm-job-overview-stat-count {
-  font-size: 1.25rem;
+  font-family: var(--tm-font-serif);
+  font-size: 1.65rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--tm-text-primary);
   font-variant-numeric: tabular-nums;
-  letter-spacing: normal;
+  letter-spacing: -0.03em;
 }
 
 .tm-job-overview-stat.is-ok .tm-job-overview-stat-count {
@@ -2261,9 +2304,9 @@ html.tm-platform-mobile {
 }
 
 .MuiTypography-root.tm-job-overview-stat-label {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--tm-text-tertiary);
-  letter-spacing: 0.4px;
+  letter-spacing: 0.02em;
 }
 
 .tm-job-overview-body {
@@ -2273,7 +2316,7 @@ html.tm-platform-mobile {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
 }
 
 .tm-job-overview-panel {
@@ -2282,11 +2325,10 @@ html.tm-platform-mobile {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  border-radius: var(--tm-radius-row);
-  border: 1px solid var(--tm-border-subtle);
-  background: transparent;
-  background-color: transparent;
-  box-shadow: none;
+  border-radius: 18px;
+  border: 1px solid var(--tm-border-divider);
+  background: var(--tm-bg-group);
+  box-shadow: var(--tm-shadow-elevated);
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -2294,25 +2336,30 @@ html.tm-platform-mobile {
 .tm-job-overview-panel-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px 8px;
+  gap: 9px;
+  padding: 15px 16px 11px;
   flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 5%, transparent);
 }
 
 .MuiTypography-root.tm-job-overview-panel-title {
-  font-size: 13px;
+  font-family: var(--tm-font-serif);
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--tm-text-primary);
-  letter-spacing: 0.4px;
+  letter-spacing: -0.015em;
 }
 
 .MuiTypography-root.tm-job-overview-panel-count {
-  padding: 0 6px;
-  border-radius: var(--tm-radius-control);
-  border: 1px solid var(--tm-border-subtle);
-  font-size: 11px;
-  line-height: 17px;
-  color: var(--tm-text-secondary);
+  height: 20px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--tm-icon-accent);
+  background: color-mix(in srgb, var(--tm-icon-accent) 14%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2323,8 +2370,8 @@ html.tm-platform-mobile {
   overflow-y: auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: 8px;
-  padding: 2px 12px 16px;
+  gap: 9px;
+  padding: 12px 14px 18px;
   margin-bottom: var(--tm-radius-row);
   align-content: start;
   box-sizing: border-box;
@@ -2335,14 +2382,15 @@ html.tm-platform-mobile {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 5%, transparent);
-  background: transparent;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--tm-bg-app) 68%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   box-sizing: border-box;
   text-align: left;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .MuiButtonBase-root.tm-job-overview-tile:hover,
@@ -2350,12 +2398,15 @@ html.tm-platform-mobile {
 .tm-job-overview-feed-row:hover,
 .MuiButtonBase-root.tm-job-overview-feed-row:hover,
 .MuiButtonBase-root.tm-job-overview-water-row:hover {
-  border-color: color-mix(in srgb, var(--tm-overlay-ink) 12%, transparent);
-  background: color-mix(in srgb, var(--tm-overlay-ink) 3%, transparent);
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--tm-icon-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--tm-bg-hover) 72%, transparent);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
 }
 
 .MuiButtonBase-root.tm-job-overview-tile.is-firing {
-  border-color: color-mix(in srgb, var(--tm-status-danger) 30%, transparent);
+  border-color: color-mix(in srgb, var(--tm-status-danger) 32%, transparent);
+  background: color-mix(in srgb, var(--tm-status-danger) 7%, var(--tm-bg-app));
 }
 
 .MuiButtonBase-root.tm-job-overview-tile.is-paused {
@@ -2376,9 +2427,10 @@ html.tm-platform-mobile {
 .MuiTypography-root.tm-job-overview-tile-name {
   flex: 1;
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--tm-text-primary);
+  letter-spacing: -0.005em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2417,8 +2469,8 @@ html.tm-platform-mobile {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 2px 12px 16px;
+  gap: 9px;
+  padding: 12px 14px 18px;
   margin-bottom: var(--tm-radius-row);
   box-sizing: border-box;
   scrollbar-gutter: stable;
@@ -2431,19 +2483,22 @@ html.tm-platform-mobile {
   align-items: stretch;
   gap: 3px;
   flex-shrink: 0;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 5%, transparent);
-  background: transparent;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--tm-bg-app) 68%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   box-sizing: border-box;
   text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .MuiTypography-root.tm-job-overview-feed-title,
 .MuiTypography-root.tm-job-overview-top-indicator {
-  font-size: 12.5px;
-  font-weight: 550;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--tm-text-primary);
+  letter-spacing: -0.005em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2452,7 +2507,7 @@ html.tm-platform-mobile {
 .MuiTypography-root.tm-job-overview-feed-meta {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--tm-text-tertiary);
   white-space: nowrap;
   overflow: hidden;
@@ -2461,7 +2516,7 @@ html.tm-platform-mobile {
 
 .MuiTypography-root.tm-job-overview-feed-state {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--tm-text-secondary);
 }
 
@@ -2476,7 +2531,7 @@ html.tm-platform-mobile {
 .MuiTypography-root.tm-job-overview-feed-ago {
   flex-shrink: 0;
   margin-left: auto;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--tm-text-tertiary);
 }
 
@@ -2496,13 +2551,34 @@ html.tm-platform-mobile {
   gap: 10px;
   flex-shrink: 0;
   position: relative;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 5%, transparent);
-  background: transparent;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--tm-bg-app) 68%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   box-sizing: border-box;
   text-align: left;
   justify-content: flex-start;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tm-job-overview .tm-job-status-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.tm-job-overview .tm-job-status-dot.is-ok {
+  color: var(--tm-status-success);
+}
+
+.tm-job-overview .tm-job-status-dot.is-firing {
+  color: var(--tm-status-danger);
+}
+
+.tm-job-overview .tm-job-status-dot.is-error,
+.tm-job-overview .tm-job-status-dot.is-pending {
+  color: var(--tm-text-tertiary);
 }
 
 .tm-job-overview-pin {
@@ -2558,7 +2634,7 @@ html.tm-platform-mobile {
 }
 
 .MuiTypography-root.tm-job-overview-top-device {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--tm-text-tertiary);
   white-space: nowrap;
   overflow: hidden;
@@ -2583,12 +2659,14 @@ html.tm-platform-mobile {
   align-items: stretch;
   gap: 6px;
   flex-shrink: 0;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 5%, transparent);
-  background: transparent;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--tm-overlay-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--tm-bg-app) 68%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   box-sizing: border-box;
   text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .MuiTypography-root.tm-job-overview-water-value {
@@ -2604,15 +2682,16 @@ html.tm-platform-mobile {
 }
 
 .tm-job-overview-water-track {
-  height: 3px;
+  height: 4px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tm-overlay-ink) 7%, transparent);
+  background: color-mix(in srgb, var(--tm-overlay-ink) 6%, transparent);
   overflow: hidden;
 }
 
 .tm-job-overview-water-fill {
   height: 100%;
   border-radius: 999px;
+  box-shadow: 0 0 10px color-mix(in srgb, currentColor 22%, transparent);
   transition: width 300ms ease;
 }
 
@@ -2637,8 +2716,10 @@ html.tm-platform-mobile {
 }
 
 .MuiTypography-root.tm-job-overview-empty {
-  padding: 4px 16px 14px;
-  font-size: 12.5px;
+  padding: 12px 16px 18px;
+  font-family: var(--tm-font-serif);
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: var(--tm-text-tertiary);
 }
 

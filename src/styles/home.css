@@ -160,10 +160,11 @@ html.tm-platform-mobile {
   }
 
   .MuiTypography-root.tm-home-bottom-nav-label {
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-family: var(--tm-font-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
     color: inherit;
   }
 }
@@ -635,9 +636,10 @@ html.tm-platform-mobile {
 }
 
 .MuiTypography-root.tm-device-item-name {
+  font-family: var(--tm-font-serif);
   color: var(--tm-device-item-name-fg);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .MuiTypography-root.tm-device-item-ip {
@@ -677,6 +679,59 @@ html.tm-platform-mobile {
 
 .tm-agent-list-row.tm-snippet-item:hover .tm-agent-list-row-icon {
   color: var(--tm-text-secondary);
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list.tm-snippet-list {
+  gap: 8px;
+  display: grid;
+  padding: 4px 0;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list-row.tm-snippet-item,
+html:not(.tm-platform-mobile) .tm-record-list .tm-agent-list-row {
+  position: relative;
+  min-width: 0;
+  padding: 8px 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: var(--tm-radius-row);
+  border: 1px solid var(--tm-border-divider);
+  background: var(--tm-bg-group);
+  box-shadow: var(--tm-shadow-elevated);
+  -webkit-backdrop-filter: var(--tm-glass-blur);
+  backdrop-filter: var(--tm-glass-blur);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list-row.tm-snippet-item {
+  min-height: 64px;
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list-row.tm-snippet-item:hover,
+html:not(.tm-platform-mobile) .tm-record-list .tm-agent-list-row:hover {
+  transform: translateY(-1px);
+  background: var(--tm-bg-group);
+  border-color: var(--tm-border-subtle);
+  box-shadow: var(--tm-shadow-float);
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list-row.tm-snippet-item .tm-agent-list-row-icon,
+html:not(.tm-platform-mobile) .tm-record-list .tm-agent-list-row-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 6px;
+  color: var(--tm-icon-on-tile);
+  background: var(--tm-bg-selected);
+}
+
+html:not(.tm-platform-mobile) .tm-agent-list-row.tm-snippet-item .tm-agent-list-row-icon svg,
+html:not(.tm-platform-mobile) .tm-record-list .tm-agent-list-row-icon .MuiSvgIcon-root {
+  width: 14px;
+  height: 14px;
+  font-size: 0.875rem;
 }
 
 .tm-snippet-variable-hint {
@@ -907,8 +962,10 @@ html.tm-platform-mobile {
 
 .MuiTypography-root.tm-empty-state-title {
   cursor: pointer;
+  font-family: var(--tm-font-serif);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.018em;
   color: var(--tm-text-primary);
 }
 
@@ -1074,9 +1131,10 @@ html.tm-platform-mobile {
 
 .MuiTypography-root.tm-protocol-device-name,
 .MuiTypography-root.tm-protocol-card-label {
+  font-family: var(--tm-font-serif);
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--tm-text-primary);
 }
 
@@ -2218,10 +2276,19 @@ html.tm-platform-mobile {
     text-align: center;
     text-overflow: ellipsis;
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.025em;
     color: var(--tm-text-primary);
+  }
+
+  .MuiTypography-root.tm-device-item-name,
+  .MuiTypography-root.tm-home-local-card-title,
+  .MuiTypography-root.tm-snippet-card-name,
+  .MuiTypography-root.tm-history-item-title {
+    font-family: var(--tm-font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .MuiButtonBase-root.tm-mobile-header-back {
@@ -2558,8 +2625,8 @@ html.tm-platform-mobile {
     padding: 12px 12px 12px 16px;
     border-radius: 16px;
     box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--tm-status-success) 30%, transparent);
-    background: color-mix(in srgb, var(--tm-status-success) 5%, var(--tm-mobile-card-bg));
+    border: 1px solid color-mix(in srgb, var(--tm-icon-accent) 30%, transparent);
+    background: color-mix(in srgb, var(--tm-icon-accent) 5%, var(--tm-mobile-card-bg));
   }
 
   .MuiButtonBase-root.tm-home-local-card-main {
@@ -2581,8 +2648,8 @@ html.tm-platform-mobile {
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    color: var(--tm-status-success);
-    background: color-mix(in srgb, var(--tm-status-success) 18%, transparent);
+    color: var(--tm-icon-accent);
+    background: color-mix(in srgb, var(--tm-icon-accent) 18%, transparent);
   }
 
   .tm-home-local-card-icon .MuiSvgIcon-root {
@@ -2609,9 +2676,9 @@ html.tm-platform-mobile {
     padding: 0 10px 0 12px;
     font-size: 0.875rem;
     border-radius: 999px !important;
-    color: var(--tm-status-success) !important;
-    background: color-mix(in srgb, var(--tm-status-success) 18%, transparent) !important;
-    background-color: color-mix(in srgb, var(--tm-status-success) 18%, transparent) !important;
+    color: var(--tm-icon-accent) !important;
+    background: color-mix(in srgb, var(--tm-icon-accent) 18%, transparent) !important;
+    background-color: color-mix(in srgb, var(--tm-icon-accent) 18%, transparent) !important;
   }
 
   .tm-home-local-card-open-label {
@@ -2649,6 +2716,7 @@ html.tm-platform-mobile {
   }
 
   .tm-home-page.tm-home-page-column .MuiTypography-root.tm-agent-section-title {
+    font-family: var(--tm-font-ui) !important;
     font-size: 0.75rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.08em;
@@ -2732,10 +2800,11 @@ html.tm-platform-mobile {
     min-width: 44px;
     padding: 0 12px;
     border-radius: 12px;
+    border: 1px solid var(--tm-mobile-card-border);
     font-size: 1rem;
     font-weight: 600;
-    color: var(--tm-status-success);
-    background-color: color-mix(in srgb, var(--tm-status-success) 18%, transparent);
+    color: var(--tm-text-secondary);
+    background-color: var(--tm-mobile-card-sunken);
   }
 
   .MuiButtonBase-root.tm-snippet-card-btn:active {
@@ -2744,6 +2813,7 @@ html.tm-platform-mobile {
 
   .MuiButtonBase-root.tm-snippet-card-btn.tm-btn-tinted {
     border-radius: 12px;
+    border-color: color-mix(in srgb, var(--tm-tinted-fg) 24%, transparent);
   }
 
   .MuiButtonBase-root.tm-snippet-card-btn .MuiSvgIcon-root {

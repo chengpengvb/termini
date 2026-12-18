@@ -42,5 +42,5 @@ export function EnvFields(props: { value: Record<string, string> | null | undefi
         onChange(parseText(raw));
     };
 
-    return <TextareaField label={t('home.devices.envVars')} value={text} onChange={handleChange} placeholder={t('home.devices.envPlaceholder')} minRows={3} maxRows={8}/>;
+    return <TextareaField label={t('home.devices.envVars')} value={text} onChange={handleChange} placeholder={t('home.devices.envPlaceholder')} monospace minRows={3} maxRows={8}/>;
 }

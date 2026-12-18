@@ -55,7 +55,7 @@ const DEVICE_OS_TYPE_ICON_DATA_MAP: Record<number, IconifyIcon | null> = {
 };
 
 const DEVICE_OS_TYPE_ICON_COLOR_MAP: Record<number, string> = {
-    [DEVICE_OS_TYPE.UNKNOWN]: '#64748B',
+    [DEVICE_OS_TYPE.UNKNOWN]: '#8A8177',
     [DEVICE_OS_TYPE.UBUNTU]: '#E95420',
     [DEVICE_OS_TYPE.DEBIAN]: '#A80030',
     [DEVICE_OS_TYPE.CENTOS]: '#262577',

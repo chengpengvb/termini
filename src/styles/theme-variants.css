@@ -10,8 +10,8 @@
   --tm-bg-button: #ffffff;
   --tm-bg-contrast: #141413;
   --tm-bg-danger: #b02834;
-  --tm-bg-accent: #e8f3ec;
-  --tm-bg-accent-strong: #d6ebde;
+  --tm-bg-accent: #f7e9e2;
+  --tm-bg-accent-strong: #f0d8ca;
   --tm-bg-warning: #fff4d6;
   --tm-bg-warning-strong: #f6e7b8;
   --tm-bg-danger-soft: #fbeaec;
@@ -94,14 +94,14 @@
   --tm-mobile-card-bg: #ffffff;
   --tm-mobile-card-sunken: #f3f1ea;
   --tm-agent-message-fg: var(--tm-text-primary);
-  --tm-agent-revert-bg: #e9edf2;
+  --tm-agent-revert-bg: #f3f1ea;
   --tm-agent-confirm-danger-fg: #825900;
   --tm-agent-tool-accent-fg: #c15f3c;
   --tm-agent-tool-accent-bg: #f7e9e2;
   --tm-protocol-log-accent-fg: #c15f3c;
   --tm-protocol-log-danger-bg: #fbeaec;
   --tm-sftp-entry-selected-bg: #f7e9e2;
-  --tm-sftp-drag-cover-bg: rgba(25, 38, 56, 0.18);
+  --tm-sftp-drag-cover-bg: rgba(36, 30, 24, 0.18);
   --tm-sftp-search-bar-bg: #ffffff;
   --tm-sftp-search-icon-fg: var(--tm-text-secondary);
   --tm-sftp-search-input-fg: var(--tm-text-primary);
@@ -115,8 +115,8 @@
   --tm-terminal-fg: #20242b;
   --tm-terminal-search-active-bg: #f6e7b8;
   --tm-terminal-search-active-border: #b38a27;
-  --tm-terminal-search-match-bg: #e5edf8;
-  --tm-terminal-search-match-border: #9fb9dc;
+  --tm-terminal-search-match-bg: #f7e9e2;
+  --tm-terminal-search-match-border: #d8b7a3;
   --tm-code-chalky: #825900;
   --tm-code-coral: #b52d40;
   --tm-code-cyan: #006b7a;

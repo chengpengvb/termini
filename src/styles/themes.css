@@ -2,7 +2,7 @@
   font-family: "Instrument Sans";
   src: url("../assets/fonts/instrument-sans.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -10,7 +10,7 @@
   font-family: "Newsreader";
   src: url("../assets/fonts/newsreader.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300;
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -59,9 +59,9 @@
   --tm-bg-active: var(--tm-glass-bg-active);
   --tm-bg-selected: var(--tm-glass-bg-selected);
   --tm-bg-button: var(--tm-glass-bg);
-  --tm-bg-contrast: #d4d4d4;
-  --tm-bg-accent: color-mix(in srgb, var(--tm-status-success) 18%, transparent);
-  --tm-bg-accent-strong: color-mix(in srgb, var(--tm-status-success) 26%, transparent);
+  --tm-bg-contrast: #d8d5cc;
+  --tm-bg-accent: color-mix(in srgb, var(--tm-icon-accent) 16%, transparent);
+  --tm-bg-accent-strong: color-mix(in srgb, var(--tm-icon-accent) 26%, transparent);
   --tm-bg-warning: rgba(212, 176, 80, 0.12);
   --tm-bg-warning-strong: rgba(212, 176, 80, 0.2);
   --tm-bg-danger-soft: rgba(236, 67, 67, 0.14);
@@ -85,18 +85,18 @@
   --tm-tab-outline: rgba(237, 237, 232, 0.1);
 
   --tm-icon-accent: #d97757;
-  --tm-icon-file: #d4d4d4;
-  --tm-icon-on-tile: #d4d4d4;
-  --tm-icon-on-brand: #d4d4d4;
+  --tm-icon-file: #d4d2cc;
+  --tm-icon-on-tile: #d8d5cc;
+  --tm-icon-on-brand: #d8d5cc;
 
-  --tm-proto-ink: #c8d0dc;
+  --tm-proto-ink: #c9c4bb;
   --tm-proto-ssh: var(--tm-proto-ink);
   --tm-proto-telnet: var(--tm-proto-ink);
   --tm-proto-sftp: var(--tm-proto-ink);
   --tm-proto-rdp: var(--tm-proto-ink);
   --tm-proto-ftp: var(--tm-proto-ink);
   --tm-proto-badge-glass-bg: rgba(30, 30, 30, 0.92);
-  --tm-proto-badge-glass-edge: rgba(200, 208, 220, 0.4);
+  --tm-proto-badge-glass-edge: rgba(201, 196, 187, 0.42);
   --tm-proto-badge-glass-shine: rgba(255, 255, 255, 0.1);
   --tm-proto-badge-glass-ring: var(--tm-bg-app);
   --tm-proto-badge-blur: none;
@@ -134,14 +134,14 @@
   --tm-sftp-search-placeholder-fg: var(--tm-text-tertiary);
   --tm-sftp-match-highlight-bg: #8e6a1a;
   --tm-sftp-icon-folder: #d97757;
-  --tm-sftp-icon-file: #d4d4d4;
-  --tm-sftp-entry-name-fg: rgba(212, 212, 212, 0.78);
-  --tm-device-item-name-fg: #fff;
-  --tm-device-item-protocols-fg: #96b09e;
+  --tm-sftp-icon-file: #d4d2cc;
+  --tm-sftp-entry-name-fg: rgba(237, 237, 232, 0.78);
+  --tm-device-item-name-fg: var(--tm-text-primary);
+  --tm-device-item-protocols-fg: var(--tm-text-secondary);
   --tm-overlay-ink: #ffffff;
-  --tm-label-ink: #ebebf5;
-  --tm-agent-message-fg: #cccccc;
-  --tm-agent-revert-bg: #2b2d31;
+  --tm-label-ink: var(--tm-text-primary);
+  --tm-agent-message-fg: rgba(237, 237, 232, 0.88);
+  --tm-agent-revert-bg: #2a2925;
   --tm-agent-confirm-danger-fg: #e2c08d;
   --tm-terminal-fg: #ffffff;
   --tm-code-chalky: #e5c07b;

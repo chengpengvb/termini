@@ -226,17 +226,21 @@ export function McpManage() {
     return name.trim().charAt(0).toUpperCase();
   }
 
-  function resolveStatusText(item: RespAiMcpServerRuntime, status: number): string {
+  function resolveStatusLabel(item: RespAiMcpServerRuntime, status: number): string {
     if (status === MCP_ROW_STATUS.LOADING) {
-      return `${item.server.name} · Loading tools`;
+      return t('agent.mcp.loadingTools');
     }
     if (status === MCP_ROW_STATUS.DISABLED) {
-      return `${item.server.name} · ${t('agent.mcp.disabled')}`;
+      return t('agent.mcp.disabled');
     }
     if (status === MCP_ROW_STATUS.CONNECTED) {
-      return `${item.server.name} · ${tf('agent.mcp.toolCount', { n: item.tool_count })}`;
+      return tf('agent.mcp.toolCount', { n: item.tool_count });
     }
-    return `${item.server.name} · ${t('agent.mcp.notConnected')}`;
+    return t('agent.mcp.notConnected');
+  }
+
+  function resolveStatusText(item: RespAiMcpServerRuntime, status: number): string {
+    return `${item.server.name} · ${resolveStatusLabel(item, status)}`;
   }
 
   function resolveStatusClass(status: number): string {
@@ -363,7 +367,14 @@ export function McpManage() {
                       <span className="tm-mcp-row-avatar-letter">{resolveAvatarLetter(item.server.name)}</span>
                       <span className={resolveStatusClass(status)} />
                     </Box>
-                    <Typography className="tm-mcp-tile-name">{item.server.name}</Typography>
+                    {mobileViewport ? (
+                      <Box className="tm-mcp-tile-main">
+                        <Typography className="tm-mcp-tile-name">{item.server.name}</Typography>
+                        <Typography className="tm-mcp-tile-status">{resolveStatusLabel(item, status)}</Typography>
+                      </Box>
+                    ) : (
+                      <Typography className="tm-mcp-tile-name">{item.server.name}</Typography>
+                    )}
                     <ButtonBase
                       disableRipple
                       className="tm-mcp-tile-more"

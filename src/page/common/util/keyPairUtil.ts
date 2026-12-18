@@ -5,14 +5,14 @@ import {isEmpty, isNotEmpty} from '@/common/util/StringUtil.ts';
 import {resolveContrastForeground} from '@/page/common/util/colorContrastUtil.ts';
 
 const KEY_PAIR_AVATAR_COLOR_PALETTE = [
-    '#3a3a3c',
-    '#0a84ff',
-    '#2c2c2e',
-    '#636366',
-    '#48484a',
-    '#1c1c1e',
-    '#8e8e93',
-    '#64d2ff',
+    '#4a453f',
+    '#c15f3c',
+    '#6f675e',
+    '#8a8177',
+    '#5c554d',
+    '#7b4f3f',
+    '#a1694d',
+    '#3f3b36',
 ] as const;
 
 export function resolveKeyPairAvatarLetter(name: string | undefined): string {

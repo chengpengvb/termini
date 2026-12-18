@@ -9,17 +9,17 @@ export function AppThemeProvider(props: {children: ReactNode; appearance?: 'defa
   palette: {
     mode: light ? 'light' : 'dark',
     primary: {
-      main: light ? '#2463b5' : '#408fd8',
-      dark: light ? '#1c4f91' : '#66a4dc',
-      contrastText: light ? '#ffffff' : '#101820',
+      main: light ? '#c15f3c' : '#d97757',
+      dark: light ? '#a84f30' : '#c15f3c',
+      contrastText: '#ffffff',
     },
     background: {
-      default: light ? '#f5f6f8' : '#181818',
-      paper: light ? '#ffffff' : '#252525',
+      default: light ? '#faf9f5' : '#1f1e1b',
+      paper: light ? '#ffffff' : '#292824',
     },
     text: {
-      primary: light ? '#20242b' : '#d4d4d4',
-      secondary: light ? '#4f5b6b' : '#a1a1a1',
+      primary: light ? '#141413' : '#edede8',
+      secondary: light ? 'rgba(20, 20, 19, 0.62)' : 'rgba(237, 237, 232, 0.62)',
     },
     error: {
       main: light ? '#b02834' : '#f67a7a',
@@ -29,7 +29,7 @@ export function AppThemeProvider(props: {children: ReactNode; appearance?: 'defa
     fontFamily: 'var(--tm-font-ui)',
   },
   shape: {
-    borderRadius: 8,
+    borderRadius: 10,
   },
   transitions: {
     duration: {

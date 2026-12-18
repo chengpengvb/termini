@@ -79,7 +79,7 @@ export function JobPage(props: {active: boolean}) {
                                 <OverviewPage active={active && tab === JOB_TAB.OVERVIEW} onOpenMonitor={() => handleTabChange(JOB_TAB.MONITOR)} onOpenIndicator={handleOpenIndicator}/>
                             </Box>
                             <Box {...resolvePanelProps(JOB_TAB.MONITOR)} onAnimationEnd={(event) => onPanelAnimationEnd(JOB_TAB.MONITOR, event)}>
-                                <MonitorPage listEpoch={monitorEpoch} focus={monitorFocus} onDiscoverStarted={handleDiscoverStarted}/>
+                                <MonitorPage active={active && tab === JOB_TAB.MONITOR} listEpoch={monitorEpoch} focus={monitorFocus} onDiscoverStarted={handleDiscoverStarted}/>
                             </Box>
                             <Box {...resolvePanelProps(JOB_TAB.DISCOVER)} onAnimationEnd={(event) => onPanelAnimationEnd(JOB_TAB.DISCOVER, event)}>
                                 <DiscoverPage active={active && tab === JOB_TAB.DISCOVER} focusId={focusDiscoverId} onFocusConsumed={() => setFocusDiscoverId(null)} onAccepted={handleAccepted}/>

@@ -75,7 +75,7 @@ function SkillManageRow(props: { skill: AiSkill; onOpen: (skill: AiSkill) => voi
           </Box>
         </Box>
         <Box className="tm-agent-manage-card-actions">
-          <ButtonBase disableRipple className="tm-snippet-card-btn tm-btn-tinted is-success" onClick={event => onUse(event, skill)}>
+          <ButtonBase disableRipple className="tm-snippet-card-btn tm-btn-tinted is-accent" onClick={event => onUse(event, skill)}>
             <ChatIcon fontSize={18} />
             <Box component="span" className="tm-snippet-card-btn-label">
               {t('agent.skill.use')}

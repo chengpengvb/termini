@@ -9,7 +9,7 @@ import { HIGHLIGHT_OPTIONS } from '@/page/common/util/codeHighlight.ts';
 
 const MONO_FONT = 'var(--tm-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace)';
 
-export function TextareaField(props: { label?: string; minRows?: number; maxRows?: number; language?: string; labelWidth?: number; maxLength?: number; value: string | null; placeholder?: string; expandable?: boolean; autoFocus?: boolean; onBlur?: () => void; onChange: (value: string) => void }) {
+export function TextareaField(props: { label?: string; minRows?: number; maxRows?: number; language?: string; labelWidth?: number; maxLength?: number; value: string | null; placeholder?: string; expandable?: boolean; autoFocus?: boolean; monospace?: boolean; onBlur?: () => void; onChange: (value: string) => void }) {
   const { t } = useI18n();
   const { value } = props;
   const mobile = usePlatformMobile();
@@ -22,6 +22,7 @@ export function TextareaField(props: { label?: string; minRows?: number; maxRows
   const highlightRef = useRef<HTMLDivElement | null>(null);
   const hasHighlight = isNotEmpty(props.language) && !mobile;
   const { label, onChange, onBlur, placeholder, labelWidth, minRows, maxRows, maxLength, language, autoFocus } = props;
+  const useMonoFont = props.monospace === true || isNotEmpty(language);
 
   const resolveLabelWidth = (): number => {
     if (isNotNil(labelWidth)) {
@@ -138,7 +139,7 @@ export function TextareaField(props: { label?: string; minRows?: number; maxRows
     py: hasHighlight ? 0 : 0.5,
     fontSize: 13,
     color: hasHighlight ? 'transparent' : 'var(--tm-text-primary)',
-    fontFamily: MONO_FONT,
+    fontFamily: useMonoFont ? MONO_FONT : 'var(--tm-font-ui)',
     '& textarea': {
       width: '100%',
       overflowWrap: 'anywhere',

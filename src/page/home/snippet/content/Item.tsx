@@ -99,7 +99,7 @@ export function Item(props: { snippet: Snippet; onEdit: (value: Snippet) => void
         <Box className="tm-snippet-card-command">{snippet.command}</Box>
         {isNotEmpty(snippet.remark) ? <Typography className="tm-snippet-card-remark">{snippet.remark}</Typography> : null}
         <Box className="tm-snippet-card-actions">
-          <ButtonBase disableRipple className="tm-snippet-card-btn tm-btn-tinted is-success" onClick={event => void handleCopy(event)}>
+          <ButtonBase disableRipple className="tm-snippet-card-btn tm-btn-tinted is-accent" onClick={event => void handleCopy(event)}>
             {copied ? <Check /> : <ContentCopy />}
             <Box component="span" className="tm-snippet-card-btn-label">
               {copied ? t('agent.copy.copied') : t('common.copy')}

@@ -107,11 +107,11 @@
 
 /* ── KeyPairFields menu item ─────────────────────────── */
 .MuiMenuItem-root.tm-menu-item.is-accent {
-  color: var(--tm-status-success) !important;
+  color: var(--tm-icon-accent) !important;
 }
 
 .MuiMenuItem-root.tm-menu-item.is-accent .tm-menu-item-text {
-  color: var(--tm-status-success);
+  color: var(--tm-icon-accent);
 }
 
 .MuiMenuItem-root.tm-menu-item.tm-menu-item-danger {
@@ -174,7 +174,7 @@ html.tm-platform-mobile {
 
   .MuiMenuItem-root.tm-menu-item.is-accent,
   .MuiMenuItem-root.tm-menu-item.is-accent .tm-menu-item-text {
-    color: var(--tm-status-success) !important;
+    color: var(--tm-icon-accent) !important;
   }
 
   .MuiMenuItem-root.tm-menu-item.tm-menu-item-danger,

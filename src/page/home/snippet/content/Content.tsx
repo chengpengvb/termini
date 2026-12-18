@@ -72,7 +72,7 @@ export function Content(props: ContentProps) {
   }
 
   return (
-    <Box className="tm-agent-list">
+    <Box className="tm-agent-list tm-snippet-list">
       {visible.map(item => (
         <Item key={item.id} snippet={item} onEdit={onEdit} onDeleted={onDeleted} />
       ))}

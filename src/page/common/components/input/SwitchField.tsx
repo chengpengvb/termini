@@ -51,7 +51,7 @@ export function SwitchField(props: { label: string; value: boolean; onChange: (v
                 onChange={handleChange}
                 onClick={handleSwitchClick}
                 size="small"
-                sx={{'& .MuiSwitch-switchBase.Mui-checked': {color: 'var(--tm-status-success)'}, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {backgroundColor: 'var(--tm-status-success)', opacity: 0.45}, '& .MuiSwitch-track': {backgroundColor: 'var(--tm-bg-active)', opacity: 1}}}
+                sx={{'& .MuiSwitch-switchBase.Mui-checked': {color: 'var(--tm-text-on-accent)'}, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {backgroundColor: 'var(--tm-icon-accent)', opacity: 0.45}, '& .MuiSwitch-track': {backgroundColor: 'var(--tm-bg-active)', opacity: 1}}}
             />
         </Box>
     );

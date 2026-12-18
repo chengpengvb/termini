@@ -49,8 +49,10 @@
 
 .tm-guidance-title {
   margin: 0;
+  font-family: var(--tm-font-serif);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.018em;
   line-height: 1.3;
   color: var(--tm-text-primary);
 }

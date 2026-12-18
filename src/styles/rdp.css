@@ -338,7 +338,7 @@ html.tm-platform-mobile {
     }
 
     .MuiButtonBase-root.tm-rdp-connect-dock-btn.is-active {
-        color: var(--tm-status-success);
+        color: var(--tm-icon-accent);
         background: var(--tm-bg-accent-strong);
     }
 
@@ -545,7 +545,7 @@ html.tm-platform-mobile {
 .tm-rdp-mouse-drag:active {
     color: #fff;
     border-color: rgba(255, 255, 255, 0.35);
-    background: linear-gradient(180deg, #7fe3ef, #2ea8c6);
+    background: linear-gradient(180deg, var(--tm-icon-accent), var(--tm-btn-primary-bg));
 }
 
 .tm-rdp-mouse-drag svg {
@@ -566,8 +566,8 @@ html.tm-platform-mobile {
     padding: 0;
     flex: none;
     border-radius: 50%;
-    color: #fff;
-    background: #213534;
+    color: var(--tm-text-primary);
+    background: var(--tm-bg-active);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
@@ -688,7 +688,7 @@ html.tm-platform-mobile.tm-keyboard-open .tm-rdp-canvas {
 
 .MuiButtonBase-root.tm-rdp-key.is-active {
     background: var(--tm-bg-accent-strong);
-    color: var(--tm-status-success);
+    color: var(--tm-icon-accent);
 }
 
 .MuiButtonBase-root.tm-rdp-key--fit,

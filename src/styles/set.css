@@ -120,8 +120,10 @@
 }
 
 .tm-set-content-title {
+    font-family: var(--tm-font-serif) !important;
     font-size: 1.125rem !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
     color: var(--tm-text-primary);
 }
 
@@ -179,6 +181,7 @@
 }
 
 .MuiTypography-root.tm-set-card-title {
+    font-family: var(--tm-font-serif) !important;
     font-size: 0.8125rem !important;
     font-weight: 600 !important;
     line-height: 18px !important;
@@ -524,8 +527,10 @@ html.tm-platform-mobile .tm-set-root.is-mobile .tm-set-row-control.tm-set-theme-
 }
 
 .tm-set-add-model-title {
+    font-family: var(--tm-font-serif) !important;
     font-size: 0.875rem !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.018em !important;
     color: var(--tm-text-primary);
     flex-shrink: 0;
 }
@@ -1016,7 +1021,7 @@ html.tm-platform-mobile {
   }
 
   .tm-set-root.is-mobile .MuiSwitch-root.tm-set-switch .Mui-checked + .MuiSwitch-track {
-    background-color: var(--tm-status-success) !important;
+    background-color: var(--tm-icon-accent) !important;
   }
 
   .tm-set-root.is-mobile .tm-set-row-control .MuiButton-root.tm-btn {

@@ -354,13 +354,13 @@ export function McpEditDialog(props: McpEditDialogProps) {
               {form && form.transport === MCP_TRANSPORT.HTTP ? (
                 <>
                   <EditField label="URL" value={form.url} onChange={handleUrlChange} placeholder="http://127.0.0.1:8080/mcp" />
-                  <TextareaField label="Headers" value={resolvePrettyJson(form.headers)} onChange={handleHeadersChange} placeholder='{"Authorization":"Bearer xxx"}' minRows={2} maxRows={4} />
+                  <TextareaField label="Headers" value={resolvePrettyJson(form.headers)} onChange={handleHeadersChange} placeholder='{"Authorization":"Bearer xxx"}' monospace minRows={2} maxRows={4} />
                 </>
               ) : (
                 <>
                   <EditField label={t('agent.mcp.command')} value={form ? form.command : null} onChange={handleCommandChange} placeholder={t('agent.mcp.commandPlaceholder')} />
-                  <TextareaField label={t('agent.mcp.args')} value={resolvePrettyJson(form ? form.args : null)} onChange={handleArgsChange} placeholder='["/c","npx","-y","..."]' minRows={2} maxRows={5} />
-                  <TextareaField label={t('agent.mcp.env')} value={resolvePrettyJson(form ? form.env : null)} onChange={handleEnvChange} placeholder='{"KEY":"VALUE"}' minRows={2} maxRows={4} />
+                  <TextareaField label={t('agent.mcp.args')} value={resolvePrettyJson(form ? form.args : null)} onChange={handleArgsChange} placeholder='["/c","npx","-y","..."]' monospace minRows={2} maxRows={5} />
+                  <TextareaField label={t('agent.mcp.env')} value={resolvePrettyJson(form ? form.env : null)} onChange={handleEnvChange} placeholder='{"KEY":"VALUE"}' monospace minRows={2} maxRows={4} />
                 </>
               )}
             </Box>

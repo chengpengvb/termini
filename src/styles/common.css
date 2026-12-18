@@ -10,6 +10,13 @@ h1, h2, h3, h4,
     font-family: var(--tm-font-serif) !important;
 }
 
+html.tm-platform-mobile button,
+html.tm-platform-mobile input,
+html.tm-platform-mobile textarea,
+html.tm-platform-mobile select {
+    font-family: inherit;
+}
+
 html.tm-platform-mobile input,
 html.tm-platform-mobile textarea,
 html.tm-platform-mobile select,
@@ -523,7 +530,7 @@ html.tm-platform-mobile .tm-home-topbar {
 .MuiSwitch-root.tm-job-device-switch .Mui-checked + .MuiSwitch-track,
 .MuiSwitch-root.tm-set-switch .Mui-checked + .MuiSwitch-track {
     opacity: 1 !important;
-    background-color: var(--tm-status-success) !important;
+    background-color: var(--tm-icon-accent) !important;
 }
 
 .MuiTable-root.tm-job-device-table,
@@ -1369,7 +1376,7 @@ html.tm-platform-mobile .MuiModal-root.MuiDialog-root.tm-dialog-scoped .MuiDialo
 
 .MuiButtonBase-root.tm-terminal-accessory-key.is-active {
     background: var(--tm-bg-accent-strong) !important;
-    color: var(--tm-status-success) !important;
+    color: var(--tm-icon-accent) !important;
 }
 
 .tm-terminal-box{
@@ -1781,23 +1788,23 @@ html.tm-platform-mobile {
   --tm-edit-field-min-height: 56px;
   --tm-nav-item-min-height: 48px;
   --tm-action-btn-height: 44px;
-  --tm-bg-app: #161c1b;
-  --tm-bg-group: #161c1b;
+  --tm-bg-app: #1f1e1b;
+  --tm-bg-group: #292824;
   --tm-mobile-card-tint: #d97757;
-  --tm-glass-bg: #1b2322;
-  --tm-mobile-card-bg: #1b2322;
-  --tm-mobile-card-border: color-mix(in srgb, var(--tm-mobile-card-tint) 26%, transparent);
-  --tm-mobile-card-sunken: color-mix(in srgb, var(--tm-bg-app) 92%, #000000);
-  --tm-bg-hover: #213534;
-  --tm-bg-active: #213534;
-  --tm-bg-selected: #213534;
-  --tm-glass-bg-hover: #213534;
-  --tm-glass-bg-active: #213534;
-  --tm-glass-bg-selected: #213534;
-  --tm-tab-glass-selected-bg: #213534;
-  --tm-tab-glass-selected-strong: #213534;
-  --tm-chip-ref-bg: #213534;
-  --tm-tab-outline: #213534;
+  --tm-glass-bg: #292824;
+  --tm-mobile-card-bg: #292824;
+  --tm-mobile-card-border: var(--tm-border-subtle);
+  --tm-mobile-card-sunken: #24231f;
+  --tm-bg-hover: rgba(237, 236, 230, 0.07);
+  --tm-bg-active: rgba(237, 236, 230, 0.11);
+  --tm-bg-selected: rgba(217, 119, 87, 0.18);
+  --tm-glass-bg-hover: rgba(237, 236, 230, 0.07);
+  --tm-glass-bg-active: rgba(237, 236, 230, 0.11);
+  --tm-glass-bg-selected: rgba(217, 119, 87, 0.18);
+  --tm-tab-glass-selected-bg: #33312c;
+  --tm-tab-glass-selected-strong: #33312c;
+  --tm-chip-ref-bg: rgba(237, 236, 230, 0.07);
+  --tm-tab-outline: var(--tm-border-subtle);
 
   .MuiButton-root.tm-btn.tm-btn-compact {
     height: var(--tm-action-btn-height) !important;
@@ -1834,7 +1841,16 @@ html.tm-platform-mobile {
   .tm-set-add-model-field,
   .tm-job-alarm-field {
     min-height: var(--tm-edit-field-min-height) !important;
-    border-radius: 10px !important;
+    border-radius: 14px !important;
+    border-color: var(--tm-mobile-card-border) !important;
+    background-color: var(--tm-mobile-card-sunken) !important;
+  }
+
+  .tm-edit-field:focus-within,
+  .tm-set-add-model-field:focus-within,
+  .tm-job-alarm-field:focus-within {
+    border-color: color-mix(in srgb, var(--tm-border-accent) 72%, transparent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tm-border-accent) 14%, transparent);
   }
 
   .tm-edit-field-label,
@@ -2233,7 +2249,7 @@ html.tm-platform-mobile .tm-action-sheet-handle {
   height: 5px;
   margin: 4px auto 14px;
   border-radius: 999px;
-  background-color: var(--tm-text-tertiary);
+  background-color: color-mix(in srgb, var(--tm-text-primary) 28%, transparent);
 }
 
 html.tm-platform-mobile .MuiList-root.tm-action-sheet-list {
@@ -2271,9 +2287,11 @@ html.tm-platform-mobile .tm-action-sheet-title {
   margin: 0 0 12px;
   padding: 0 16px;
   text-align: left;
+  font-family: var(--tm-font-serif);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.018em;
   color: var(--tm-text-primary);
 }
 
@@ -2302,7 +2320,7 @@ html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item .tm-action-sheet-
   flex-shrink: 0;
   margin-left: auto;
   font-size: 1.375rem !important;
-  color: var(--tm-status-success);
+  color: var(--tm-icon-accent);
 }
 
 html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item .tm-menu-item-icon {
@@ -2329,7 +2347,10 @@ html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item .tm-menu-item-ico
 html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item .tm-menu-item-text {
   flex: 1;
   min-width: 0;
+  font-family: var(--tm-font-serif);
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.018em;
   overflow: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2374,7 +2395,7 @@ html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item.is-selected,
 html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item.is-selected:hover,
 html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item.is-selected.Mui-focusVisible {
   background-color: var(--tm-bg-accent);
-  color: var(--tm-status-success);
+  color: var(--tm-icon-accent);
 }
 
 html.tm-platform-mobile .MuiMenuItem-root.tm-action-sheet-item.is-selected:active {

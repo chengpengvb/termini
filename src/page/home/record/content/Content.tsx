@@ -17,7 +17,7 @@ export interface ContentProps {
 }
 
 const ROW_HEIGHT = 56;
-const ROW_GAP = 2;
+const ROW_GAP = 8;
 
 function matchRecord(record: SessionRecord, keyword: string): boolean {
   return record.device_name.toLowerCase().includes(keyword) || record.protocol.toLowerCase().includes(keyword);
@@ -60,7 +60,7 @@ export function Content(props: ContentProps) {
   }
 
   return (
-    <Box ref={scrollRef} className="tm-agent-list is-virtual">
+    <Box ref={scrollRef} className="tm-agent-list tm-record-list is-virtual">
       <Box style={{ height: rowVirtualizer.getTotalSize(), position: 'relative' }}>
         {rowVirtualizer.getVirtualItems().map(virtualRow => {
           const record = visible[virtualRow.index];
